@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pessoas entrando agora</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+</head>
+<body>
+  <main class="container">
+    <section class="app-card" id="appCard">
+      <header class="topbar">
+        <div class="hero-text">
+          <p class="eyebrow">EXPERIMENTO GLOBAL AO VIVO</p>
+          <h1>👁️ Pessoas entrando agora</h1>
+          <p class="subtitle">
+            Veja em tempo real quantas pessoas estão nesta página, de onde elas entram
+            e a movimentação recente no mapa.
+          </p>
+        </div>
+
+        <div class="top-controls">
+          <button id="panelBtn" class="ghost-btn">Modo painel</button>
+          <button id="soundBtn" class="ghost-btn active">Som ligado</button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-box stat-primary">
+          <span class="stat-label">Pessoas online</span>
+          <span id="onlineCount" class="stat-value animated-number">0</span>
+          <small class="stat-foot">Atualizado em tempo real</small>
+        </article>
+
+        <article class="stat-box">
+          <span class="stat-label">Você entrou há</span>
+          <span id="timeHere" class="stat-value">00:00</span>
+          <small class="stat-foot">Sessão atual</small>
+        </article>
+
+        <article class="stat-box">
+          <span class="stat-label">Sua região</span>
+          <span id="myRegion" class="stat-value region-text">Carregando...</span>
+          <small class="stat-foot">Localização aproximada</small>
+        </article>
+
+        <article class="stat-box">
+          <span class="stat-label">Entradas recentes</span>
+          <span id="recentCount" class="stat-value">0</span>
+          <small class="stat-foot">Últimos pontos no mapa</small>
+        </article>
+      </section>
+
+      <section class="main-grid">
+        <div class="map-panel">
+          <div class="panel-header">
+            <div>
+              <h2>🌍 Mapa ao vivo</h2>
+              <p class="panel-subtitle">Pontos neon e conexões entre entradas recentes</p>
+            </div>
+            <span id="liveBadge" class="live-badge">● Ao vivo</span>
+          </div>
+
+          <div id="map"></div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="side-box">
+            <div class="panel-header small">
+              <div>
+                <h2>🏆 Países em destaque</h2>
+                <p class="panel-subtitle">Ranking em tempo real</p>
+              </div>
+            </div>
+            <ul id="countryRanking" class="ranking-list"></ul>
+          </div>
+
+          <div class="side-box">
+            <div class="panel-header small">
+              <div>
+                <h2>⚡ Atividade ao vivo</h2>
+                <p class="panel-subtitle">Novas entradas e interações</p>
+              </div>
+            </div>
+            <ul id="messagesList" class="messages-list"></ul>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="bottom-bar">
+        <button id="helloBtn" class="primary-btn">Dizer olá 👋</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
